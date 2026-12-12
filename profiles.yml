@@ -1,15 +1,16 @@
 
 jaffle_shop:
-  target: dev
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
+
   outputs:
     dev:
       type: bigquery
       method: service-account
-      project: dbt-query-517400
-      dataset: jaffle_shop
-      keyfile: C:/Users/mayco/.dbt/credentials.json
-      threads: 4
-      location: US
+      project: "{{ env_var('DBT_PROJECT') }}"
+      dataset: "{{ env_var('DBT_DATASET', 'dev') }}"
+      keyfile: "{{ env_var('DBT_KEYFILE_PATH') }}"
+      location: "{{ env_var('DBT_LOCATION', 'US') }}"
+      threads: "{{ env_var('DBT_THREADS', '4') | int }}"
       priority: interactive
-      job_execution_timeout_seconds: 300
-      job_retries: 1
+      job_execution_timeout_seconds: "{{ env_var('DBT_JOB_TIMEOUT', '300') | int }}"
+      job_retries: "{{ env_var('DBT_JOB_RETRIES', '1') | int }}"
