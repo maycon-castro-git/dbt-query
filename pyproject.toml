@@ -17,9 +17,12 @@ dependencies = [
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
 
+
 [dependency-groups]
 dev = [
     "pre-commit (==3.7.1)",
     "sqlfluff (==3.0.7)",
     "sqlfluff-templater-dbt (==3.0.7)"
 ]
+
+

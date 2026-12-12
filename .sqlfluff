@@ -1,4 +1,5 @@
 [sqlfluff]
+
 templater = dbt
 dialect = bigquery
 runaway_limit = 10
