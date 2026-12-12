@@ -1,0 +1,15 @@
+
+jaffle_shop:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account
+      project: dbt-query-517400
+      dataset: jaffle_shop
+      keyfile: C:/Users/mayco/.dbt/credentials.json
+      threads: 4
+      location: US
+      priority: interactive
+      job_execution_timeout_seconds: 300
+      job_retries: 1
