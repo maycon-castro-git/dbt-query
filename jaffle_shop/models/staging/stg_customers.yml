@@ -1,0 +1,18 @@
+
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Modelo de clientes com dados limpos e padronizados."
+
+    columns:
+      - name: customer_id
+        description: "Identificador único do cliente."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_name
+        description: "Nome do cliente."
+        data_tests:
+          - not_null
