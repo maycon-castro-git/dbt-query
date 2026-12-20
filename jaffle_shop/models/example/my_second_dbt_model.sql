@@ -1,6 +1,17 @@
+with source_data as (
 
--- Use the `ref` function to select from other models
+    select *
+    from {{ ref('raw_customers') }}
 
-select *
-from {{ ref('my_first_dbt_model') }}
-where id = 1
+),
+
+cleaned as (
+
+    select
+        id as customer_id,
+        trim(name) as customer_name
+    from source_data
+
+)
+
+select * from cleaned

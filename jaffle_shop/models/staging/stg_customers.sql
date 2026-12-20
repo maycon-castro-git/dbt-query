@@ -1,4 +1,3 @@
-
 with source_data as (
 
     select *
@@ -9,12 +8,13 @@ with source_data as (
 cleaned as (
 
     select
-        id as customer_id,
-        trim(name) as customer_name
+        cast(id as string) as customer_id,
+        nullif(trim(name), '') as customer_name
     from source_data
 
 )
 
-select * from cleaned
-
-
+select
+    customer_id,
+    customer_name
+from cleaned

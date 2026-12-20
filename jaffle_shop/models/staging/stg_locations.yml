@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_locations
+    description: >
+      Modelo de lojas com identificadores padronizados,
+      datas de inauguração e taxas tributárias.
+
+    columns:
+      - name: location_id
+        description: Identificador único da loja.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: location_name
+        description: Nome da localização da loja.
+        data_tests:
+          - not_null
+
+      - name: opened_date
+        description: Data de inauguração da loja.
+        data_tests:
+          - not_null
+
+      - name: tax_rate
+        description: Taxa tributária em formato decimal.
+        data_tests:
+          - not_null

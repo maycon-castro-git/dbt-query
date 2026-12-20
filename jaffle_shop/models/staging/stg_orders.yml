@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: >
+      Modelo de pedidos consolidados das bases de 2023 e 2024,
+      com padronização dos dados e validação de qualidade.
+
+    columns:
+
+      - name: order_key
+        description: "Chave composta pelo ano de origem e identificador do pedido."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: "Identificador original do pedido."
+        data_tests:
+          - not_null
+
+      - name: customer_id
+        description: "Identificador do cliente associado ao pedido."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+
+      - name: store_id
+        description: "Identificador da loja."
+
+      - name: ordered_at
+        description: "Data e horário de realização do pedido."
+        data_tests:
+          - not_null
+
+      - name: order_date
+        description: "Data de realização do pedido."
+        data_tests:
+          - not_null
+
+      - name: subtotal
+        description: "Valor do pedido antes dos impostos."
+        data_tests:
+          - not_null
+
+      - name: tax_paid
+        description: "Valor dos impostos pagos."
+        data_tests:
+          - not_null
+
+      - name: order_total
+        description: "Valor total do pedido."
+        data_tests:
+          - not_null
+
+      - name: source_year
+        description: "Ano de origem do arquivo de pedidos."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [2023, 2024]
+              quote: false

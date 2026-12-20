@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: int_customer_order_summary
+    description: >
+      Consolidação do histórico de compras por cliente,
+      incluindo frequência, valores acumulados,
+      ticket médio e período de relacionamento.
+
+    columns:
+      - name: customer_id
+        description: "Identificador único do cliente."
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+
+      - name: total_orders
+        description: "Quantidade total de pedidos."
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+
+      - name: first_order_at
+        description: "Data e horário da primeira compra."
+        data_tests:
+          - not_null
+
+      - name: last_order_at
+        description: "Data e horário da última compra."
+        data_tests:
+          - not_null
+
+      - name: total_net_sales
+        description: "Valor acumulado sem impostos."
+
+      - name: total_taxes
+        description: "Valor acumulado dos impostos."
+
+      - name: total_spent
+        description: "Valor total gasto pelo cliente."
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+
+      - name: average_order_value
+        description: "Ticket médio do cliente."
+
+      - name: customer_lifespan_days
+        description: "Dias entre a primeira e a última compra."
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0

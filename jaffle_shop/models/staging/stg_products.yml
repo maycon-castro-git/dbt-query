@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_products
+    description: >
+      Modelo de produtos com dados limpos,
+      padronizados e valores monetários tratados.
+
+    columns:
+      - name: product_id
+        description: Identificador único do produto (SKU).
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_name
+        description: Nome padronizado do produto.
+        data_tests:
+          - not_null
+
+      - name: product_type
+        description: Categoria do produto.
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['jaffle', 'beverage']
+
+      - name: price_cents
+        description: Preço original em centavos.
+        data_tests:
+          - not_null
+
+      - name: product_price
+        description: Preço convertido em dólares.
+        data_tests:
+          - not_null
+
+      - name: product_description
+        description: Descrição comercial do produto.

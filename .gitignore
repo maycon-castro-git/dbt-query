@@ -1,37 +1,45 @@
 
-# ===================================
 # Python and virtual environments
-# ===================================
 .venv/
 venv/
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
 
-# ===================================
 # Security and credentials
-# ===================================
 .env
 .env.*
 !.env.example
 credentials.json
 service-account*.json
 *credentials*.json
+*-service-account.json
+*-key.json
 *.pem
 *.key
+secrets/
+credentials/
 
-# ===================================
 # dbt generated files
-# ===================================
 target/
 dbt_packages/
 logs/
 .user.yml
 
-# ===================================
 # IDE and operating system
-# ===================================
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+
+
+.env
+.venv/
+credentials.json
+service-account*.json
+target/
+dbt_packages/
+logs/
+.user.yml

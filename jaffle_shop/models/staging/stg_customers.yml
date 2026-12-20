@@ -16,3 +16,10 @@ models:
         description: "Nome do cliente."
         data_tests:
           - not_null
+
+      - name: product_price
+        description: "Preço do produto em dólares."
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0

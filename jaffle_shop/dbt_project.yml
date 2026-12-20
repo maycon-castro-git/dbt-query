@@ -21,10 +21,6 @@ seeds:
 
 models:
   jaffle_shop:
-
-    example:
-      +materialized: view
-
     staging:
       +schema: staging
       +materialized: view

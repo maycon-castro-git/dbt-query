@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: ecom
+    description: "Dados brutos do e-commerce Jaffle Shop."
+    database: "{{ target.database }}"
+    schema: raw
+
+    tables:
+      - name: raw_customers
+        description: "Cadastro de clientes."
+
+      - name: raw_orders_2023
+        description: "Pedidos realizados em 2023."
+
+      - name: raw_orders_2024
+        description: "Pedidos realizados em 2024."
+
+      - name: raw_products
+        description: "Cadastro de produtos comercializados."
+
+      - name: raw_stores
+        description: "Cadastro das lojas."
+
+      - name: raw_supplies
+        description: "Insumos utilizados nos produtos."

@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_supplies
+    description: >
+      Modelo de suprimentos associados aos produtos,
+      com custos padronizados e classificação de perecibilidade.
+
+    columns:
+      - name: supply_key
+        description: Chave unica da combinacao de suprimento e produto.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: supply_id
+        description: Identificador do suprimento.
+        data_tests:
+          - not_null
+
+      - name: product_id
+        description: Identificador do produto associado.
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_products')
+              field: product_id
+
+      - name: supply_name
+        description: Nome do suprimento.
+        data_tests:
+          - not_null
+
+      - name: cost_cents
+        description: Custo original em centavos.
+        data_tests:
+          - not_null
+
+      - name: supply_cost
+        description: Custo do suprimento em dolares.
+        data_tests:
+          - not_null
+
+      - name: is_perishable
+        description: Indica se o suprimento e perecivel.
+        data_tests:
+          - not_null
