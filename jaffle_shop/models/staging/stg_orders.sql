@@ -38,28 +38,26 @@ combined as (
 
 ),
 
-    data_tests:
-      - dbt_utils.expression_is_true:
-          expression: "order_total_cents = subtotal_cents + tax_paid_cents"
-
 cleaned as (
 
     select
+        id as order_id,
+        customer as customer_id,
+        location_id,
+        source_year,
+
         concat(
             cast(source_year as string),
             '_',
             cast(id as string)
         ) as order_key,
 
-        id as order_id,
-        customer as customer_id,
-        store_id as location_id,
-        ordered_at,
+        cast(ordered_at as timestamp) as ordered_at,
         cast(ordered_at as date) as order_date,
+
         cast(subtotal as numeric) / 100 as subtotal,
         cast(tax_paid as numeric) / 100 as tax_paid,
-        cast(order_total as numeric) / 100 as order_total,
-        source_year
+        cast(order_total as numeric) / 100 as order_total
 
     from combined
 
