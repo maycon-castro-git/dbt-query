@@ -1,46 +1,42 @@
 with orders as (
 
-    select * from {{ ref('stg_orders') }}
+    select
+        order_key,
+        customer_id,
+        ordered_at,
+        subtotal,
+        tax_paid,
+        order_total
+    from {{ ref('stg_orders') }}
 
 ),
 
-customers as (
-
-    select * from {{ ref('stg_customers') }}
-
-),
-
-locations as (
-
-    select * from {{ ref('stg_locations') }}
-
-),
-
-enriched as (
+customer_summary as (
 
     select
-        orders.*,
-        customers.customer_name,
-        locations.location_name,
+        customer_id,
 
-        extract(year from orders.ordered_at) as order_year,
-        extract(month from orders.ordered_at) as order_month,
-        extract(hour from orders.ordered_at) as order_hour,
-        extract(dayofweek from orders.ordered_at) as order_day_of_week,
+        count(*) as total_orders,
 
-        safe_divide(
-            orders.tax_paid,
-            orders.subtotal
-        ) as tax_rate
+        min(ordered_at) as first_order_at,
+        max(ordered_at) as last_order_at,
+
+        sum(subtotal) as total_net_sales,
+        sum(tax_paid) as total_taxes,
+        sum(order_total) as total_spent,
+
+        round(avg(order_total), 2) as average_order_value,
+
+        date_diff(
+            cast(max(ordered_at) as date),
+            cast(min(ordered_at) as date),
+            day
+        ) as customer_lifespan_days
 
     from orders
 
-    left join customers
-        on orders.customer_id = customers.customer_id
-
-    left join locations
-        on orders.location_id = locations.location_id
+    group by customer_id
 
 )
 
-select * from enriched
+select * from customer_summary
